@@ -609,7 +609,7 @@ public class CelestialSelectionScreen extends CelestialScreen {
                             this.zoomTooltipPos = sliderPos;
                         }
 
-                        texture.blit(RHS - 182, this.height - this.borderSize - this.borderEdgeSize - sliderPos, ZOOM_INFO_TAB_WIDTH, ZOOM_INFO_TAB_HEIGHT, ZOOM_INFO_TAB_U + ZOOM_INFO_TAB_WIDTH, ZOOM_INFO_TAB_V, -ZOOM_INFO_TAB_WIDTH, ZOOM_INFO_TAB_HEIGHT, BLUE);
+                        texture.blit(RHS - 182, this.height - this.borderSize - this.borderEdgeSize - sliderPos, ZOOM_INFO_TAB_WIDTH, ZOOM_INFO_TAB_HEIGHT, ZOOM_INFO_TAB_U, ZOOM_INFO_TAB_V, BLUE);
 
                         boolean flag0 = !this.getVisibleSatellitesForCelestialBody(this.selectedBody).isEmpty();
                         boolean flag1 = this.isPlanet(this.selectedBody) && !this.getChildren(this.selectedBody).isEmpty();
@@ -711,22 +711,22 @@ public class CelestialSelectionScreen extends CelestialScreen {
         try (Graphics.TextureColor texture = graphics.textureColor(CELESTIAL_SELECTION)) {
             int canCreateLength = Math.max(0, texture.getSplitStringLines(Component.translatable(Translations.CelestialSelection.CAN_CREATE_SPACE_STATION), 91) - 2);
 
-            texture.blit(RHS - 79, y - CREATE_SS_PANEL_CAP_HEIGHT - 1, CREATE_SS_PANEL_CAP_WIDTH, CREATE_SS_PANEL_CAP_HEIGHT, CREATE_SS_PANEL_CAP_U, CREATE_SS_PANEL_CAP_V, CREATE_SS_PANEL_CAP_WIDTH, CREATE_SS_PANEL_CAP_HEIGHT, BLUE);
+            texture.blit(RHS - 79, y - CREATE_SS_PANEL_CAP_HEIGHT - 1, CREATE_SS_PANEL_CAP_WIDTH, CREATE_SS_PANEL_CAP_HEIGHT, CREATE_SS_PANEL_CAP_U, CREATE_SS_PANEL_CAP_V, BLUE);
 
             texture.blit(x, y, CREATE_SS_PANEL_WIDTH, 4, CREATE_SS_PANEL_U, CREATE_SS_PANEL_V, CREATE_SS_PANEL_WIDTH, 4, BLUE);
 
             int backgroundY = y + 4;
             for (int i = 0; i < canCreateLength; i++) {
-                texture.blit(x, backgroundY, CREATE_SS_PANEL_WIDTH, this.font.lineHeight, CREATE_SS_PANEL_U, CREATE_SS_PANEL_V + 4, CREATE_SS_PANEL_WIDTH, this.font.lineHeight, BLUE);
+                texture.blit(x, backgroundY, CREATE_SS_PANEL_WIDTH, this.font.lineHeight, CREATE_SS_PANEL_U, CREATE_SS_PANEL_V + 4, BLUE);
                 backgroundY += this.font.lineHeight;
             }
 
             for (int i = 1; i < rows; i++) {
-                texture.blit(x, backgroundY, CREATE_SS_PANEL_WIDTH, rowHeight, CREATE_SS_PANEL_U, CREATE_SS_PANEL_V + 4, CREATE_SS_PANEL_WIDTH, rowHeight, BLUE);
+                texture.blit(x, backgroundY, CREATE_SS_PANEL_WIDTH, rowHeight, CREATE_SS_PANEL_U, CREATE_SS_PANEL_V + 4, BLUE);
                 backgroundY += rowHeight;
             }
 
-            texture.blit(x, backgroundY, CREATE_SS_PANEL_WIDTH, CREATE_SS_PANEL_HEIGHT - 4, CREATE_SS_PANEL_U, CREATE_SS_PANEL_V + 4, CREATE_SS_PANEL_WIDTH, CREATE_SS_PANEL_HEIGHT - 4, BLUE);
+            texture.blit(x, backgroundY, CREATE_SS_PANEL_WIDTH, CREATE_SS_PANEL_HEIGHT - 4, CREATE_SS_PANEL_U, CREATE_SS_PANEL_V + 4, BLUE);
             backgroundY += CREATE_SS_PANEL_HEIGHT - 4;
 
             if (recipe != null) {
