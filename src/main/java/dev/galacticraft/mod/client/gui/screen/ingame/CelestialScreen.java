@@ -414,6 +414,16 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
     }
 
     @Override
+    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+        super.render(graphics, mouseX, mouseY, delta);
+        this.renderForeground(graphics, mouseX, mouseY, delta);
+        this.drawBorder(graphics);
+    }
+
+    public void renderForeground(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
+    }
+
+    @Override
     public void renderBackground(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         this.ticksSinceMenuOpenF += delta;
         this.ticksTotalF += delta;
@@ -448,7 +458,6 @@ public class CelestialScreen extends Screen implements ClientSatelliteAccessor.S
         this.drawSelectionCursor(matrices, delta);
 
         matrices.popPose();
-        this.drawBorder(graphics);
     }
 
     protected void drawSelectionCursor(PoseStack matrices, float delta) {

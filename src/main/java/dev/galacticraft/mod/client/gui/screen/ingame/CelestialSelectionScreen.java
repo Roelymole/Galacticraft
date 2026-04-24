@@ -492,8 +492,7 @@ public class CelestialSelectionScreen extends CelestialScreen {
     }
 
     @Override
-    public void render(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
-        super.render(graphics, mouseX, mouseY, delta);
+    public void renderForeground(GuiGraphics graphics, int mouseX, int mouseY, float delta) {
         this.drawButtons(graphics, mouseX, mouseY);
         this.overlay.render(graphics, mouseX, mouseY, delta);
     }
